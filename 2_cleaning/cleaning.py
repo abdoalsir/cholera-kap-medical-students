@@ -32,7 +32,7 @@ def tidy_colname(name):
     if pd.isna(name):
         return name
     s = clean_string(name).lower()
-    s = re.sub(r'[^\w\s]', ' ', s)
+    s = re.sub(r"[^\w\s]", " ", s)
     s = re.sub(r"\s+", "_", s).strip("_")
     return s
 
@@ -45,7 +45,11 @@ def split_checkbox_to_indicators(df, col, sep_regex=r"[;,|]\s*|\n"):
         df[col]
         .astype(str)
         .fillna("")
-        .apply(lambda x: [clean_string(i) for i in re.split(sep_regex, x) if clean_string(i)])
+        .apply(
+            lambda x: [
+                clean_string(i) for i in re.split(sep_regex, x) if clean_string(i)
+            ]
+        )
     )
     options = sorted({opt for sub in lists for opt in sub})
     new_cols = []
@@ -62,9 +66,16 @@ def split_checkbox_to_indicators(df, col, sep_regex=r"[;,|]\s*|\n"):
 def likert_to_numeric(series):
     """Map Likert text responses to 1–5 integers."""
     mapping = {
-        "strongly agree": 5, "agree": 4, "neutral": 3,
-        "neither agree nor disagree": 3, "disagree": 2, "strongly disagree": 1,
-        "true": 1, "false": 0, "don't know": 0, "dont know": 0,
+        "strongly agree": 5,
+        "agree": 4,
+        "neutral": 3,
+        "neither agree nor disagree": 3,
+        "disagree": 2,
+        "strongly disagree": 1,
+        "true": 1,
+        "false": 0,
+        "don't know": 0,
+        "dont know": 0,
     }
     s = series.astype(str).str.strip().str.lower()
     mapped = s.map(mapping)
@@ -127,7 +138,13 @@ APPROVED_SOURCES = {
     "sources__news_media",
 }
 
-for col in ["sources", "symptoms_multi", "severe_dehydration_multi", "prevention_multi", "barriers_multi"]:
+for col in [
+    "sources",
+    "symptoms_multi",
+    "severe_dehydration_multi",
+    "prevention_multi",
+    "barriers_multi",
+]:
     if col not in df.columns:
         continue
     new_cols = split_checkbox_to_indicators(df, col)
@@ -151,7 +168,11 @@ for col in ["sources", "symptoms_multi", "severe_dehydration_multi", "prevention
         df.drop(columns=cols_to_drop, inplace=True, errors="ignore")
 
 # Map Likert attitude items to numeric
-att_cols = [c for c in df.columns if c.startswith("att_") or "confidence" in c or "willing" in c or "priority" in c]
+att_cols = [
+    c
+    for c in df.columns
+    if c.startswith("att_") or "confidence" in c or "willing" in c or "priority" in c
+]
 for col in att_cols:
     if col in df.columns:
         df[col + "_num"] = likert_to_numeric(df[col])
@@ -160,8 +181,23 @@ for col in att_cols:
 know_cols = [c for c in df.columns if c.startswith("know_")]
 for col in know_cols:
     df[col + "_bin"] = (
-        df[col].astype(str).str.lower()
-        .map({"true": 1, "t": 1, "yes": 1, "1": 1, "false": 0, "f": 0, "no": 0, "don't know": 0, "dont know": 0, "nan": pd.NA})
+        df[col]
+        .astype(str)
+        .str.lower()
+        .map(
+            {
+                "true": 1,
+                "t": 1,
+                "yes": 1,
+                "1": 1,
+                "false": 0,
+                "f": 0,
+                "no": 0,
+                "don't know": 0,
+                "dont know": 0,
+                "nan": pd.NA,
+            }
+        )
     )
 
 # Invert person-to-person item: correct answer is False (cholera is NOT primarily person-to-person)
@@ -176,7 +212,9 @@ if know_bin_cols:
 
 att_num_cols = [c for c in df.columns if c.endswith("_num") and c.startswith("att_")]
 if att_num_cols:
-    df["attitude_mean"] = df[att_num_cols].apply(pd.to_numeric, errors="coerce").mean(axis=1)
+    df["attitude_mean"] = (
+        df[att_num_cols].apply(pd.to_numeric, errors="coerce").mean(axis=1)
+    )
 
 if "age" in df.columns:
     df["age"] = pd.to_numeric(df["age"], errors="coerce")

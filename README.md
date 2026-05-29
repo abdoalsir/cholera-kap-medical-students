@@ -78,7 +78,10 @@ perceived barriers)
 | `1_data/raw/raw_data.xlsx` | Raw survey responses (bilingual Arabic/English, unprocessed) |
 | `1_data/cleaned/cleaned_cholera.xlsx` | Cleaned dataset with binary indicators, numeric Likert codes, and composite scores |
 
-The cleaned file contains 75 columns including binary indicators for all multi-select items (symptoms, dehydration signs, prevention methods, barriers, information sources), numeric attitude codes, knowledge binary items, and composite scores.
+The cleaned file contains 75 columns including binary indicators for all
+multi-select items (symptoms, dehydration signs, prevention methods, barriers,
+information sources), numeric attitude codes, knowledge binary items, and
+composite scores.
 
 > **Note:** No individual identifiers are present in either file.
 
@@ -135,6 +138,7 @@ prevention count: **3.81 / 5**
 
 Knowledge of primary transmission routes was near-universal (contaminated water:
 97.2%; food/sanitation: 96.1%), but two notable gaps emerged:
+
 - Only **70.9%** correctly identified that person-to-person contact is NOT a
 primary transmission route
 - Only **49.3%** correctly identified boiling water as a V. cholerae kill method
@@ -144,6 +148,7 @@ primary transmission route
 
 Students showed strong professional intentions overall, but practical confidence
 was lower:
+
 - 83.4% willing to counsel patients on WASH
 - 86.5% agreed hand hygiene is a cornerstone intervention
 - Only **48.5%** were confident in preparing and administering ORS correctly
